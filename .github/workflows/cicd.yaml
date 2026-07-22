@@ -1,11 +1,19 @@
 name: GolangCI/CD
 on: push
 jobs:
-    test:
+    build:
         runs-on: ubuntu-latest
         container: golang:1.25
         steps:
             - uses:  actions/checkout@v5
+            
+            - name: Build 
+              run: go build -o main .
+    test:
+        runs-on: ubuntu-latest
+        container: golang:1.25
+        needs: build
+        steps:
             
             - name: Run test 
               run: go test ./...
